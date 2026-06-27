@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Marketing Quiz</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2ff;margin:0;padding:20px;display:flex;justify-content:center}
+.container{max-width:800px;width:100%;background:#fff;padding:24px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+h1{text-align:center}#progress{height:10px;background:#ddd;border-radius:5px;overflow:hidden;margin:10px 0 20px}
+#bar{height:100%;width:0;background:#4f46e5}.option{display:block;border:1px solid #ccc;padding:12px;border-radius:8px;margin:10px 0;cursor:pointer}
+.option:hover{background:#f5f5ff}button{padding:10px 16px;margin:10px 5px;border:none;border-radius:6px;background:#4f46e5;color:#fff;cursor:pointer}
+</style></head><body><div class="container">
+<h1>Digital Marketing Quiz</h1><div id="progress"><div id="bar"></div></div>
+<div id="q"></div><div id="opts"></div>
+<button onclick="prev()">Previous</button><button onclick="next()">Next</button><button onclick="submitQuiz()">Submit</button>
+<div id="out"></div>
+<script>
+const base = [
+
+["What is Digital Marketing?",
+["TV only","Marketing using digital channels","Door-to-door marketing","Radio advertising"],1],
+
+["SEO stands for?",
+["Search Engine Optimization","Sales Engine Optimization","Social Email Optimization","Search Easy Online"],0],
+
+["Which is the most popular search engine?",
+["Yahoo","Google","Bing","DuckDuckGo"],1],
+
+["PPC stands for?",
+["Post Per Click","Pay Per Click","Price Per Customer","Paid Promotion Campaign"],1],
+
+["Which of these is a social media platform?",
+["Instagram","MS Word","Excel","Notepad"],0],
+
+["SEM stands for?",
+["Search Engine Marketing","Social Email Marketing","Sales Email Marketing","Search Email Management"],0],
+
+["CTA stands for?",
+["Call To Action","Click To Access","Customer Tracking Area","Content Tracking Action"],0],
+
+["Organic traffic means?",
+["Paid traffic","Visitors without paid advertisements","Spam traffic","Bot traffic"],1],
+
+["Google Analytics is used for?",
+["Editing images","Website analytics","Creating videos","Sending emails"],1],
+
+["Content marketing focuses on?",
+["Useful content","TV advertisements","Printing flyers","Cold calling"],0],
+
+["Which company owns YouTube?",
+["Meta","Microsoft","Google","Amazon"],2],
+
+["Which platform is mainly used for professional networking?",
+["Instagram","LinkedIn","Pinterest","Snapchat"],1],
+
+["Email marketing is mainly used to?",
+["Communicate with customers","Design websites","Create mobile apps","Repair computers"],0],
+
+["Which platform is used for paid advertisements?",
+["Google Ads","Google Maps","Google Drive","Google Docs"],0],
+
+["What is a keyword in SEO?",
+["A search term used by users","A website logo","A password","A browser"],0],
+
+["What is a backlink?",
+["A link from another website","A broken link","A website menu","An email"],0],
+
+["CTR stands for?",
+["Click Through Rate","Customer Tracking Report","Cost To Reach","Click To Rank"],0],
+
+["Which metric shows how many people clicked your ad?",
+["Bounce Rate","CTR","Reach","Followers"],1],
+
+["Which of these is NOT a social media platform?",
+["Facebook","Instagram","Microsoft Word","LinkedIn"],2],
+
+["Affiliate Marketing means?",
+["Promoting products for commission","Creating websites","Sending emails","Writing blogs"],0],
+
+["Which device is most commonly used to browse the internet today?",
+["Desktop","Mobile Phone","DVD Player","Fax Machine"],1],
+
+["What is a conversion?",
+["A desired customer action","A website crash","Deleting cookies","Creating a website"],0],
+
+["Why are hashtags used on social media?",
+["Increase discoverability","Delete posts","Block users","Reduce followers"],0],
+
+["Which platform is best for B2B marketing?",
+["Snapchat","LinkedIn","Pinterest","WhatsApp"],1],
+
+["Video Marketing uses?",
+["Videos to promote products","Radio advertisements","Newspapers","Posters"],0],
+
+["Which marketing method sends promotional messages directly to inboxes?",
+["Email Marketing","SEO","Affiliate Marketing","Television Marketing"],0],
+
+["Which of these is an example of paid advertising?",
+["Google Ads","SEO","Content Marketing","Organic Search"],0],
+
+["The main goal of SEO is to?",
+["Improve search rankings","Increase internet speed","Create logos","Develop apps"],0],
+
+["Which marketing strategy provides valuable information to customers?",
+["Content Marketing","Telemarketing","SMS Marketing","Cold Calling"],0],
+
+["The main purpose of Digital Marketing is?",
+["Reach customers online","Manufacture products","Repair computers","Build roads"],0],
+
+// 20 new beginner questions
+["What does 'URL' stand for?",
+["Uniform Resource Locator","Universal Reading Link","Unified Remote Login","User Reference Label"],0],
+
+["What is a landing page?",
+["A page visitors arrive at after clicking an ad or link","The homepage of a website","A login page","An error page"],0],
+
+["Which of these is a search engine?",
+["Twitter","Bing","Shopify","Canva"],1],
+
+["What is the purpose of a newsletter?",
+["To regularly send updates or promotions to subscribers","To design a website","To run paid ads","To track website visitors"],0],
+
+["ROI stands for?",
+["Return On Investment","Rate Of Interaction","Reach Of Impact","Revenue Of Impressions"],0],
+
+["What does 'going viral' mean in social media?",
+["Content spreads rapidly and is shared by many people","A computer virus attack","A slow-loading website","Posting every day"],0],
+
+["Which of these platforms is primarily used for sharing photos and short videos?",
+["LinkedIn","Twitter","Instagram","Gmail"],2],
+
+["What is a blog?",
+["An online journal or informational website","A type of paid advertisement","A social media platform","A website builder"],0],
+
+["What does 'targeting' mean in digital advertising?",
+["Showing ads to a specific audience","Hacking competitor websites","Sending bulk emails","Posting on all platforms"],0],
+
+["What is 'bounce rate'?",
+["Percentage of visitors who leave after viewing one page","Number of times an ad is shown","How often emails are opened","How fast a page loads"],0],
+
+["Which color is most associated with the Facebook logo?",
+["Red","Green","Blue","Yellow"],2],
+
+["What is influencer marketing?",
+["Partnering with popular online personalities to promote products","Running Google Ads","Writing blog posts","Designing logos"],0],
+
+["What does CPC stand for in digital advertising?",
+["Cost Per Click","Customer Per Campaign","Content Per Channel","Click Per Customer"],0],
+
+["What is the purpose of a 'Subscribe' button on a website?",
+["To let users sign up for updates or newsletters","To purchase a product","To contact customer support","To share a post"],0],
+
+["Which platform allows users to send short messages called 'tweets'?",
+["Facebook","YouTube","X (Twitter)","TikTok"],2],
+
+["What is the main benefit of social media marketing for small businesses?",
+["Low-cost way to reach a large audience","Replacing the need for a website","Avoiding customer interaction","Printing advertisements"],0],
+
+["What is a 'niche' in digital marketing?",
+["A specific, focused segment of the market","A type of social media post","A paid advertising tool","A website template"],0],
+
+["What does 'impressions' mean in digital marketing?",
+["How many times content or an ad is displayed","How many purchases were made","How many emails were sent","How many followers you have"],0],
+
+["Which of these is an example of an e-commerce platform?",
+["Amazon","Google Docs","Zoom","Slack"],0],
+
+["What is the purpose of using images and videos in digital marketing?",
+["To make content more engaging and shareable","To slow down the website","To replace written content entirely","To increase printing costs"],0]
+
+];
+const quiz=[];
+for(let i=0;i<3;i++){
+ base.forEach((b,idx)=>{
+  let opts=[...b[1]],ans=b[2];
+  for(let j=opts.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[opts[j],opts[k]]=[opts[k],opts[j]];}
+  ans=opts.indexOf(b[1][b[2]]);
+  quiz.push({q:(i*10+idx+1)+". "+b[0],o:opts,a:ans});
+ });
+}
+let cur=0,sel=new Array(quiz.length).fill(-1);
+function load(){
+ document.getElementById('bar').style.width=((cur)/quiz.length*100)+'%';
+ document.getElementById('q').innerHTML='<h3>'+quiz[cur].q+'</h3>';
+ let h='';
+ quiz[cur].o.forEach((x,i)=>h+=`<label class="option"><input type="radio" name="a" ${sel[cur]==i?'checked':''} onchange="sel[${cur}]=${i}"> ${x}</label>`);
+ document.getElementById('opts').innerHTML=h;
+}
+function next(){if(cur<quiz.length-1){cur++;load();}}
+function prev(){if(cur>0){cur--;load();}}
+function submitQuiz(){let s=0;quiz.forEach((q,i)=>{if(sel[i]==q.a)s++;});document.getElementById('out').innerHTML='<h2>Score: '+s+'/'+quiz.length+'</h2>';}
+load();
+</script></div></body></html>
